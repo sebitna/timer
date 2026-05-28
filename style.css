@@ -1,0 +1,195 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-deep: #080408;
+  --bg-dark: #0a0508;
+  --neon-pink: #ff80df;
+  --neon-bright: #ffb8f0;
+  --neon-dim: #3a1a32;
+  --neon-glow: rgba(255, 128, 223, 0.85);
+  --segment-size: 7px;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-deep);
+  font-family: 'Share Tech Mono', monospace;
+  color: var(--neon-pink);
+}
+
+.ambient-glow {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 35%, rgba(90, 20, 70, 0.4) 0%, transparent 70%),
+    radial-gradient(ellipse 100% 100% at 50% 50%, var(--bg-dark) 0%, var(--bg-deep) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.lens-flare {
+  position: fixed;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(255, 180, 240, 0.3) 0%, transparent 70%);
+  filter: blur(20px);
+  pointer-events: none;
+  z-index: 1;
+  animation: flare-pulse 4s ease-in-out infinite;
+}
+
+@keyframes flare-pulse {
+  0%, 100% { opacity: 0.7; transform: translateX(-50%) scale(1); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.15); }
+}
+
+.timer-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rings-wrapper {
+  position: relative;
+  width: 420px;
+  height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.ring-outer {
+  width: 420px;
+  height: 420px;
+}
+
+.ring-inner {
+  width: 340px;
+  height: 340px;
+}
+
+.segment {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--segment-size);
+  height: calc(var(--segment-size) * 1.6);
+  margin-left: calc(var(--segment-size) / -2);
+  margin-top: calc(var(--segment-size) * 0.8 * -1);
+  background: var(--neon-dim);
+  border-radius: 1px;
+  transform-origin: center calc(var(--segment-size) * 0.8);
+  transition: background 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+  opacity: 0.4;
+}
+
+.segment.lit {
+  background: var(--neon-pink);
+  opacity: 1;
+  box-shadow:
+    0 0 4px var(--neon-glow),
+    0 0 10px rgba(255, 128, 223, 0.6),
+    0 0 20px rgba(255, 128, 223, 0.3);
+}
+
+.segment.lit-bright {
+  background: var(--neon-bright);
+  opacity: 1;
+  box-shadow:
+    0 0 6px #fff,
+    0 0 12px var(--neon-glow),
+    0 0 24px rgba(255, 128, 223, 0.7),
+    0 0 40px rgba(255, 128, 223, 0.4);
+}
+
+.clock-face {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.time-display {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(3rem, 10vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--neon-pink);
+  text-shadow:
+    0 0 5px var(--neon-glow),
+    0 0 15px rgba(255, 128, 223, 0.8),
+    0 0 30px rgba(255, 128, 223, 0.5),
+    0 0 60px rgba(255, 128, 223, 0.25);
+  animation: text-flicker 8s ease-in-out infinite;
+}
+
+.logo {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  text-transform: lowercase;
+  color: rgba(255, 128, 223, 0.75);
+  text-shadow:
+    0 0 4px rgba(255, 128, 223, 0.5),
+    0 0 10px rgba(255, 128, 223, 0.35);
+  padding-left: 0.35em;
+}
+
+@keyframes text-flicker {
+  0%, 95%, 100% { opacity: 1; }
+  96% { opacity: 0.85; }
+  97% { opacity: 1; }
+  98% { opacity: 0.9; }
+}
+
+@media (max-width: 480px) {
+  .rings-wrapper {
+    width: 320px;
+    height: 320px;
+  }
+
+  .ring-outer {
+    width: 320px;
+    height: 320px;
+  }
+
+  .ring-inner {
+    width: 260px;
+    height: 260px;
+  }
+
+  :root {
+    --segment-size: 5px;
+  }
+}
